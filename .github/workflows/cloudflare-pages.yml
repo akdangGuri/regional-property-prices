@@ -1,0 +1,39 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch apartment trade data
+        if: ${{ secrets.REAL_ESTATE_API_KEY != '' }}
+        env:
+          REAL_ESTATE_API_KEY: ${{ secrets.REAL_ESTATE_API_KEY }}
+          REAL_ESTATE_DEAL_MONTH: ${{ vars.REAL_ESTATE_DEAL_MONTH }}
+        run: node scripts/fetch-apt-trades.mjs
+
+      - name: Build static site
+        run: node scripts/build-static.mjs
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name regional-property-prices

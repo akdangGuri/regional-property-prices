@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://regional-property-prices.pages.dev/sitemap.xml

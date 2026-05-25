@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { insights } from "@/data/articles";
+
+export function getStaticPaths() {
+  return insights.map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout title={article.title} description={article.description} canonical={`/insights/${article.slug}/`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    author: { "@type": "Organization", name: "지역 부동산 가격지도" }
+  })} />
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{article.date} · {article.readTime}</p>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.hero}</p>
+    </div>
+  </section>
+  <section class="section">
+    <article class="container article-body">
+      {article.body.map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+  </section>
+</BaseLayout>

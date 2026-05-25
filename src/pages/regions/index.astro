@@ -1,0 +1,20 @@
+---
+import RegionCard from "@/components/RegionCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { regions } from "@/data/regions";
+---
+
+<BaseLayout title="지역별 아파트 매매가" description="서울, 경기, 부산, 대구 주요 지역의 아파트 평균 매매가, 거래량, 면적대별 가격 흐름을 확인하세요.">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">지역별 매매가</p>
+      <h1>지역별 아파트 매매가 흐름</h1>
+      <p class="lead">각 지역 상세 페이지에서 평균 매매가, 최근 거래, 면적대별 가격, 지역 해설을 함께 볼 수 있습니다.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid">
+      {regions.map((region) => <RegionCard region={region} />)}
+    </div>
+  </section>
+</BaseLayout>

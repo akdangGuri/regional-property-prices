@@ -1,0 +1,20 @@
+---
+import ArticleCard from "@/components/ArticleCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { insights } from "@/data/articles";
+---
+
+<BaseLayout title="오늘의 부동산 흐름" description="지역별 매매가, 거래량, 생활권 변화 등 부동산 시장 흐름을 데이터 중심으로 해설합니다.">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">부동산 흐름</p>
+      <h1>데이터로 읽는 부동산 시장 인사이트</h1>
+      <p class="lead">구글 디스커버와 검색 유입을 고려해 시의성 있는 지역 가격 흐름을 기사형 콘텐츠로 정리합니다.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid">
+      {insights.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</BaseLayout>

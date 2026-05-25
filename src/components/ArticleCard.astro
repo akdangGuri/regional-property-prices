@@ -1,0 +1,30 @@
+---
+import type { Article } from "@/data/articles";
+
+type Props = { article: Article };
+const { article } = Astro.props;
+const href = `/${article.category}/${article.slug}/`;
+---
+
+<a class="card pad article-card" href={href}>
+  <span class="tag">{article.category === "insights" ? "시장 흐름" : "기초 가이드"}</span>
+  <h3>{article.title}</h3>
+  <p class="muted">{article.description}</p>
+  <small>{article.date} · {article.readTime}</small>
+</a>
+
+<style>
+  .article-card {
+    display: grid;
+    gap: 13px;
+    min-height: 100%;
+  }
+
+  .article-card:hover {
+    border-color: var(--accent);
+  }
+
+  small {
+    color: var(--muted);
+  }
+</style>

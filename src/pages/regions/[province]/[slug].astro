@@ -1,0 +1,122 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getRegionPath, regions } from "@/data/regions";
+
+export function getStaticPaths() {
+  return regions.map((region) => ({
+    params: { province: region.province, slug: region.slug },
+    props: { region }
+  }));
+}
+
+const { region } = Astro.props;
+const canonical = getRegionPath(region);
+---
+
+<BaseLayout title={`${region.name} 아파트 매매가 실거래 흐름`} description={`${region.name} 아파트 매매 실거래가, 평균 매매가, 거래량, 면적대별 가격 흐름을 데이터와 해설로 정리했습니다.`} canonical={canonical}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `${region.name} 아파트 매매가 실거래 흐름`,
+    description: region.summary,
+    dateModified: region.updatedAt,
+    creator: { "@type": "Organization", name: "지역 부동산 가격지도" }
+  })} />
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">업데이트 {region.updatedAt}</p>
+      <h1>{region.name} 아파트 매매가 실거래 흐름</h1>
+      <p class="lead">{region.headline}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid">
+      <div class="card pad metric">
+        <span>평균 매매가</span>
+        <strong>{region.averagePrice}</strong>
+      </div>
+      <div class="card pad metric">
+        <span>최근 거래 건수</span>
+        <strong>{region.transactions}건</strong>
+      </div>
+      <div class="card pad metric">
+        <span>3개월 변동률</span>
+        <strong>{region.changeRate}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid two">
+      <article class="article-body">
+        <h2>{region.name} 가격 해설</h2>
+        <p>{region.summary}</p>
+        <p>
+          이 지역은 최근 거래 단지와 면적대에 따라 체감 가격 차이가 나타납니다. 평균 매매가는 시장의 큰 방향을 확인하는 데 유용하지만, 실제 판단에는 단지별 조건과 최근 거래 빈도를 함께 보는 것이 좋습니다.
+        </p>
+        <div class="tag-row">
+          {region.highlights.map((item) => <span class="tag">{item}</span>)}
+        </div>
+      </article>
+      <div class="card pad">
+        <h2>면적대별 가격</h2>
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr>
+                <th>면적</th>
+                <th>평균 매매가</th>
+              </tr>
+            </thead>
+            <tbody>
+              {region.priceBySize.map((row) => (
+                <tr>
+                  <td>{row.label}</td>
+                  <td>{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">최근 거래</p>
+          <h2>{region.name} 주요 거래 사례</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단지</th>
+              <th>전용면적</th>
+              <th>거래가</th>
+              <th>거래월</th>
+            </tr>
+          </thead>
+          <tbody>
+            {region.recentDeals.map((deal) => (
+              <tr>
+                <td>{deal.complex}</td>
+                <td>{deal.area}</td>
+                <td>{deal.price}</td>
+                <td>{deal.month}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:16px">
+        본 페이지의 가격 정보는 샘플 데이터와 자체 가공 기준을 바탕으로 구성되었습니다. 실제 매매 판단 전에는 국토교통부 실거래가 공개시스템 등 공식 원천 자료를 확인하세요.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

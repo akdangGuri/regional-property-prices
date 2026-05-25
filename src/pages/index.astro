@@ -1,0 +1,98 @@
+---
+import ArticleCard from "@/components/ArticleCard.astro";
+import RegionCard from "@/components/RegionCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { guides, insights } from "@/data/articles";
+import { regions } from "@/data/regions";
+---
+
+<BaseLayout title="전국 지역별 부동산 매매가 흐름" description="서울, 경기, 부산, 대구 주요 지역의 아파트 매매 실거래 흐름과 지역별 가격 해설을 제공합니다.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "지역 부동산 가격지도",
+    url: "https://example.com",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://example.com/regions/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  })} />
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">지역별 실거래 흐름 데이터</p>
+        <h1>전국 주요 지역 부동산 매매가를 데이터와 해설로 확인하세요</h1>
+        <p class="lead">
+          평균 매매가, 거래량, 면적대별 가격, 최근 거래 사례를 함께 정리해 지역 가격 흐름을 쉽게 읽을 수 있게 구성했습니다.
+        </p>
+        <div class="toolbar">
+          <a class="button primary" href="/regions/">지역별 매매가 보기</a>
+          <a class="button" href="/guides/how-to-read-actual-transaction-price/">실거래가 읽는 법</a>
+        </div>
+      </div>
+      <div class="card pad">
+        <p class="eyebrow">오늘의 요약</p>
+        <div class="metric">
+          <span>분석 지역</span>
+          <strong>{regions.length}곳</strong>
+        </div>
+        <div class="tag-row">
+          <span class="tag">서울</span>
+          <span class="tag">경기</span>
+          <span class="tag">부산</span>
+          <span class="tag">대구</span>
+        </div>
+        <p class="muted" style="margin-top:18px">
+          모든 데이터는 샘플 기준이며, 실제 배포 전 공공데이터 API와 공식 출처 기준으로 업데이트할 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">지역별 매매가</p>
+          <h2>주요 지역 가격 흐름</h2>
+        </div>
+        <a class="button" href="/regions/">전체 지역</a>
+      </div>
+      <div class="grid">
+        {regions.slice(0, 6).map((region) => <RegionCard region={region} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">부동산 흐름</p>
+          <h2>최근 인사이트</h2>
+        </div>
+        <a class="button" href="/insights/">더 보기</a>
+      </div>
+      <div class="grid">
+        {insights.slice(0, 3).map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">초보자 가이드</p>
+          <h2>가격 데이터를 읽는 기본기</h2>
+        </div>
+        <a class="button" href="/guides/">전체 가이드</a>
+      </div>
+      <div class="grid">
+        {guides.slice(0, 3).map((article) => <ArticleCard article={article} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

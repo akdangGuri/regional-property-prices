@@ -1,0 +1,20 @@
+---
+import ArticleCard from "@/components/ArticleCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { guides } from "@/data/articles";
+---
+
+<BaseLayout title="부동산 가격 데이터 가이드" description="실거래가, 호가, 거래량, 전용면적 등 부동산 가격 데이터를 이해하는 기초 가이드입니다.">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">부동산 가이드</p>
+      <h1>실거래가와 매매가를 읽는 기본기</h1>
+      <p class="lead">부동산 가격 정보를 처음 보는 사람도 핵심 개념을 이해할 수 있도록 쉬운 설명으로 정리했습니다.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid">
+      {guides.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+</BaseLayout>

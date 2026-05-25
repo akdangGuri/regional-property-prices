@@ -1,0 +1,44 @@
+---
+import type { Region } from "@/data/regions";
+import { getRegionPath } from "@/data/regions";
+
+type Props = { region: Region };
+const { region } = Astro.props;
+---
+
+<a class="card pad region-card" href={getRegionPath(region)}>
+  <p class="eyebrow">{region.name}</p>
+  <h3>{region.headline}</h3>
+  <div class="region-metrics">
+    <div class="metric">
+      <span>평균 매매가</span>
+      <strong>{region.averagePrice}</strong>
+    </div>
+    <div class="metric">
+      <span>3개월 변동</span>
+      <strong>{region.changeRate}</strong>
+    </div>
+  </div>
+  <p class="muted">{region.summary}</p>
+</a>
+
+<style>
+  .region-card {
+    display: grid;
+    gap: 16px;
+    min-height: 100%;
+  }
+
+  .region-card:hover {
+    border-color: var(--accent);
+  }
+
+  .region-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 14px;
+    border-radius: 8px;
+    background: var(--surface-soft);
+  }
+</style>
